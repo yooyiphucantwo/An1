@@ -1,0 +1,95 @@
+:root {
+  color-scheme: dark;
+  --cream: #fff4e8;
+  --muted: #c9c0d3;
+  --panel: rgba(18, 20, 42, 0.88);
+  --panel-border: rgba(255, 226, 203, 0.18);
+  --pink: #f5a9c7;
+  --gold: #ffd99a;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #080b19; }
+body { overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: none; }
+#game-root { position: fixed; inset: 0; overflow: hidden; background: #080b19; }
+#game-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.is-hidden { display: none !important; }
+
+.loading-screen { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #242547, #080b19 72%); transition: opacity .5s ease; }
+.loading-screen.is-done { opacity: 0; pointer-events: none; }
+.loading-card { color: var(--cream); text-align: center; letter-spacing: .04em; }
+.loading-card p { font-size: clamp(13px, 2.5vw, 18px); }
+.loading-heart { color: var(--pink); font-size: 42px; animation: heartBeat 1.4s ease-in-out infinite; }
+@keyframes heartBeat { 50% { transform: scale(1.18); } }
+
+.hud { position: absolute; z-index: 5; inset: calc(12px + var(--safe-top)) 14px auto 14px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.hud-clock { display: flex; flex-direction: column; gap: 3px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 13px; color: var(--cream); background: rgba(10, 13, 30, .62); backdrop-filter: blur(12px); }
+.hud-clock-label { font-size: 9px; letter-spacing: .18em; color: #e9b9cb; }
+.hud-clock strong { font-size: clamp(12px, 2vw, 16px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.hud-actions-top { display: flex; gap: 8px; pointer-events: auto; }
+.small-glass-button { min-height: 40px; padding: 0 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); color: var(--cream); background: rgba(10, 13, 30, .65); backdrop-filter: blur(12px); font-size: 12px; }
+.small-glass-button:active { transform: scale(.96); }
+
+#camera-zone { position: absolute; z-index: 1; top: 0; right: 0; width: 54%; height: 100%; touch-action: none; }
+.touch-controls { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.joystick-pad { position: absolute; left: max(20px, env(safe-area-inset-left)); bottom: calc(18px + var(--safe-bottom)); width: clamp(112px, 18vh, 150px); height: clamp(112px, 18vh, 150px); border-radius: 50%; display: grid; place-items: center; pointer-events: auto; touch-action: none; }
+.joystick-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: radial-gradient(circle, rgba(255,255,255,.07), rgba(13,17,39,.22)); box-shadow: inset 0 0 24px rgba(255,255,255,.05); }
+.joystick-knob { position: relative; width: 43%; height: 43%; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.34), rgba(224,171,202,.52) 42%, rgba(81,76,122,.8)); box-shadow: 0 5px 20px rgba(0,0,0,.25); transform: translate(0,0); }
+.action-cluster { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + var(--safe-bottom)); display: flex; align-items: flex-end; gap: clamp(7px, 1.7vw, 15px); pointer-events: auto; }
+.action-button { width: clamp(57px, 10vh, 76px); height: clamp(57px, 10vh, 76px); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; border: 1px solid rgba(255,255,255,.24); color: #fff8f1; background: rgba(29, 32, 63, .7); backdrop-filter: blur(10px); box-shadow: 0 5px 18px rgba(0,0,0,.2); font-size: clamp(9px, 1.7vh, 12px); }
+.action-button:active, .action-button.is-active { background: rgba(226, 159, 194, .62); transform: scale(.95); }
+.action-icon { font-size: clamp(19px, 3.2vh, 27px); line-height: 1.05; font-weight: 800; }
+.run-button { margin-bottom: 13px; }
+.run-button[aria-pressed="true"] { border-color: var(--gold); background: rgba(180, 131, 75, .62); }
+.punch-button { margin-bottom: 9px; }
+.camera-hint { position: absolute; right: max(20px, env(safe-area-inset-right)); top: 66px; color: rgba(255,255,255,.52); font-size: 10px; letter-spacing: .03em; pointer-events: none; }
+
+.modal-layer { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(4, 6, 18, .2); backdrop-filter: blur(2px); }
+.menu-panel { width: min(440px, 78vw); max-height: min(92vh, 590px); overflow: auto; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--panel-border); border-radius: 24px; color: var(--cream); text-align: center; background: linear-gradient(145deg, rgba(35, 33, 65, .94), rgba(13, 17, 39, .94)); box-shadow: 0 24px 80px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08); touch-action: pan-y; }
+.menu-kicker { color: #eab2ca; font-size: 10px; font-weight: 700; letter-spacing: .22em; }
+.menu-panel h1 { margin: 13px 0 9px; font-size: clamp(29px, 6vw, 48px); line-height: 1.04; letter-spacing: -.045em; }
+.menu-panel h1 span { color: var(--pink); }
+.menu-panel h2 { margin: 13px 0 9px; font-size: clamp(25px, 5vw, 34px); }
+.menu-subtitle { margin: 0 auto 23px; color: var(--muted); font-size: clamp(12px, 2vw, 15px); }
+.menu-buttons { display: grid; gap: 9px; }
+.primary-button, .secondary-button, .text-button { min-height: 46px; border-radius: 13px; padding: 10px 16px; font-weight: 650; }
+.primary-button { color: #2d1d2d; border: 0; background: linear-gradient(110deg, #ffd8a5, #f0aec8); box-shadow: 0 7px 25px rgba(230, 166, 192, .18); }
+.secondary-button { color: var(--cream); border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); }
+.text-button { color: #d5c6d5; border: 0; background: transparent; }
+.primary-button:active, .secondary-button:active { transform: scale(.985); }
+.menu-footer { margin: 18px 0 0; color: rgba(232,225,239,.48); font-size: 10px; }
+.settings-panel { text-align: left; }
+.settings-panel h2 { text-align: center; }
+.setting-group { margin-top: 22px; }
+.setting-label { color: var(--cream); font-size: 13px; font-weight: 650; }
+.setting-help { margin: 6px 0 0; color: #aaa4bd; font-size: 11px; line-height: 1.5; }
+.quality-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+.quality-button { min-height: 40px; border: 1px solid rgba(255,255,255,.15); border-radius: 10px; color: #e8deed; background: rgba(255,255,255,.06); }
+.quality-button.is-selected { border-color: #f2b5ce; color: #ffe8f2; background: rgba(230, 161, 195, .2); }
+.setting-row { display: flex; justify-content: space-between; align-items: center; }
+.setting-row strong { color: var(--gold); font-size: 13px; }
+.sensitivity-slider { width: 100%; margin-top: 13px; accent-color: #efafca; }
+.settings-buttons { margin-top: 24px; }
+.toast { position: absolute; z-index: 30; left: 50%; bottom: calc(120px + var(--safe-bottom)); transform: translateX(-50%); max-width: 80vw; padding: 10px 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; color: #fff3e8; background: rgba(21, 20, 43, .88); font-size: 12px; text-align: center; pointer-events: none; }
+
+.rotate-notice { display: none; position: absolute; z-index: 60; inset: 0; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 26px; color: var(--cream); text-align: center; background: #090d1c; }
+.rotate-icon { font-size: 44px; color: var(--pink); }
+.rotate-notice span { max-width: 260px; color: #bfb6cd; font-size: 13px; }
+@media (orientation: portrait) and (max-width: 900px) {
+  .rotate-notice { display: flex; }
+  .modal-layer, .hud, .touch-controls, .camera-hint { visibility: hidden; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .menu-panel { padding: 16px 22px; max-height: 95vh; }
+  .menu-panel h1 { font-size: 30px; margin: 7px 0; }
+  .menu-subtitle { margin-bottom: 12px; }
+  .menu-footer { margin-top: 9px; }
+  .joystick-pad { width: 104px; height: 104px; }
+  .action-button { width: 56px; height: 56px; }
+  .camera-hint { top: 58px; }
+}
